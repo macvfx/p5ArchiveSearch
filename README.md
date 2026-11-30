@@ -23,6 +23,7 @@ The **Analyze** feature recursively scans all subdirectories from a starting pat
 - Safe on a whole index: the scan runs in the background, so the window stays responsive and memory stays flat
 - Folder sizes are saved as each folder finishes, so a stop or crash loses nothing
 - An analyzed folder shows the newest archive date and modified date of what is inside it, and the volumes and barcodes its contents are on
+- **Archived** on an analyzed folder is its newest date; hover to see the first when it was an earlier day
 - **Scan History** (Tools menu) records every Analyze run: the folder, when it started, how long it took and how much it read
 - Continues scanning even if individual folders encounter errors
 - Rate-limited requests to avoid overwhelming the server
@@ -86,8 +87,19 @@ A server can be flagged as a demo server (Manage Servers → Add) and answer fro
 Select a single row, a shift-click range, or a scattered cmd-click selection in Search DB, and delete just those — by Delete/Backspace, right-click, or a toolbar trash button that appears only while something is selected. Clear Database (the red trash button) still wipes everything.
 
 ### Export Options
-- **JSON** - Raw API responses saved automatically with each query
-- **CSV** - Export search results or browse results to CSV format
+The **Export** menu in Browse and Search DB, and **File ▸ Export List**, save a CSV:
+
+- **This List** - The rows on screen, or only the selected ones; a search can export every match, not just the 1,000 shown
+- **Folder List** - The folders below a start folder, down to a level, without their contents
+- **Files** - Every file below a start folder
+- **All Folder Sizes** - Every analyzed folder at and below a start folder
+- **Projects Only** - One row per project folder, with its project number, volumes and barcodes
+- **Projects and Barcodes** - One row per project and tape, with what that tape holds of it
+
+Folders carry their size, files, volumes, barcodes, first and last archive dates, full archived path, server, index and scan status. A folder that has not been analyzed is blank, not zero. The file name can be Simple (the same every time), Folder, or Full path.
+
+Other exports:
+
 - **Scan History CSV** - Every Analyze run with its duration in seconds and its size in bytes and TB
 - **SQLite Database** - All indexed items stored locally for fast access
 - **Database export** - A server's whole index in one `.p5searchdb` file, for import on another Mac
@@ -144,10 +156,11 @@ Displays items at the current path with columns for:
 - Volume/Media label
 - Archived status and date
 - Modification date
+- Navigation path
 
 P5 lists many folders without a volume of their own. Such a folder shows its own archive date when
-P5 sent one; once analyzed, it also shows the volumes, barcodes and dates of what is inside it.
-- Navigation path
+P5 sent one; once analyzed, it shows the newest archive date of what is inside it, and the volumes
+and barcodes its contents are on.
 
 Double-click any folder to navigate into it.
 
@@ -182,7 +195,7 @@ Search through all indexed items in the local database.
 Shows matching items with details including which server and archive index they came from.
 
 **Export**
-Click the export button to save search results to CSV.
+Use the **Export** menu to save the results, the selected rows, or a folder, project or file list.
 
 ### Log Panel
 
@@ -209,9 +222,9 @@ Stores all indexed items with the following information:
 Settings (⌘,) shows the size of the database. The file does not shrink when items are deleted until you use **Compact** there.
 
 ### Output Files
-Location: `~/Documents/P5ArchiveSearch/`
+List exports are saved where you choose. Scan History exports go to `~/Documents/P5ArchiveSearch/`.
 
-Each browse query saves:
+With **Keep a copy of every Browse result** on in Settings (off by default), each browse query also saves there:
 - `inventory_{timestamp}.json` - Raw JSON response
 - `inventory_{server}_{timestamp}.csv` - Formatted CSV, written by the app
 
@@ -276,8 +289,17 @@ changed on the server, do not trust the new one.
 |--------|----------|
 | Browse/Search | Return |
 | Cancel | Escape |
+| Export This List | ⌘E |
 
 ## Version History
+
+### 2.19 (Build 43) — 2026-11-30 (beta)
+- One **Export** menu: This List, Folder List, Files, All Folder Sizes, Projects Only, and Projects and Barcodes, with a save dialog, **Reveal in Finder** and **Open**
+- Lists carry volumes, barcodes, archive dates and the full archived path; the file name can be Simple, Folder or Full path
+- An analyzed folder shows its newest archive date instead of its first
+- **Search DB** no longer shows another server's folder size, volumes and date for the same path
+- CSV rows for items on several tapes no longer have shifted columns
+- Browse no longer saves a folder of files in Documents each time; Settings can turn that back on
 
 ### 2.18 (Build 36) — 2026-11-17 (beta)
 - The restore sheet has a labelled **P5 client** row with **Make Default**, remembered per server; without a default, `localhost` (the P5 server itself) is preselected instead of whichever client answered first
