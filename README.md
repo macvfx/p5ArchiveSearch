@@ -14,6 +14,25 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 ### Browse Archive Indexes
 Navigate through P5 archive index inventory with a familiar file browser interface. Double-click folders to drill down, use breadcrumb navigation to jump back, and view detailed information about each item including archive status, media labels, and modification dates.
 
+### Previews, metadata and table controls
+
+Select a file in Browse or Search DB to inspect its preview and populated metadata using the index’s
+labels and order. Hide the side panel with its table button or **⇧⌘I**; double-click a file to open a
+separate, resizable details window. Folders still open on double-click.
+
+The **Info** column checks visible files in the background: picture and tag icons show attached
+previews and populated metadata. Filled means present, outline means checked and absent, a dot is
+not yet checked, and a warning means the check failed. Hover for counts and check time. Checks use
+a bounded session cache, allow two background operations, and cancel offscreen work. They do not
+download images or crawl the whole index. An attached preview is not proof that its image loads;
+populated metadata does not imply completeness or verification.
+
+Data columns sort naturally for text, numerically for sizes, and by parsed dates; unknown values
+stay last in either direction. **Columns** saves Browse and Search visibility choices separately;
+**Reset Table** restores columns and sorting. Search includes Modified. Hover long paths or use
+**Copy Path(s)** from the row context menu. Search’s **Actions** menu groups barcode and local
+database maintenance commands.
+
 ### Recursive Analysis
 The **Analyze** feature recursively scans all subdirectories from a starting path, automatically indexing every file and folder to the local database. This allows you to build a complete searchable inventory of your archive without manually browsing each folder.
 
@@ -72,7 +91,7 @@ Search your indexed items instantly without making API calls. Filter by:
 - Item type (files only, directories only)
 
 ### Multiple Server Support
-Configure connections to multiple P5 servers, each with their own archive index. Switch between servers easily from the sidebar. Right-click a server for **Edit…** (opens Manage Servers already selected to it) and **Delete…** (asks whether to also delete that server's indexed inventory).
+Configure connections to multiple P5 servers, each with their own archive index. Switch between servers easily from the sidebar. Right-click a server for **Edit…** (opens that server’s edit form directly) and **Delete…** (asks whether to also delete that server's indexed inventory).
 
 ### Move an index to another Mac
 **Tools ▸ Export Database…** saves a server's index, analyzed folder sizes, volume barcodes and, optionally, its scan history and connection details to one `.p5searchdb` file. **Tools ▸ Import Database…** on another Mac reads it, so that Mac can search the archive without scanning it again. Each server in the file can be included, left out or imported under a different name; an import replaces only the server it names, and adds the server to the sidebar when it is not set up there. The file never holds a password.
@@ -84,7 +103,7 @@ Settings (⌘,) shows how much disk the database takes and what each server hold
 A server can be flagged as a demo server (Manage Servers → Add) and answer from a built-in scenario instead of a real P5 installation — no address, credentials or network connection needed. The Add Server sheet suggests a name, a Canadian city paired with a production type, with a shuffle button for another. The demo archive index is two to three levels deep and spread across different tapes, so Fetch Barcodes resolves a different barcode per production, and both calculated folder size and barcode bubble up to every level — the same strength Archive Search has over P5's own web GUI, which shows neither until a restore.
 
 ### Search DB row/range deletion
-Select a single row, a shift-click range, or a scattered cmd-click selection in Search DB, and delete just those — by Delete/Backspace, right-click, or a toolbar trash button that appears only while something is selected. Clear Database (the red trash button) still wipes everything.
+Select a single row, a shift-click range, or a scattered cmd-click selection in Search DB, and delete just those by Delete/Backspace, right-click, or **Actions ▸ Delete Selected Records…**. **Actions ▸ Clear Database…** removes the local cached records. Both commands ask for confirmation.
 
 ### Export Options
 The **Export** menu in Browse and Search DB, and **File ▸ Export List**, save a CSV:
@@ -292,6 +311,14 @@ changed on the server, do not trust the new one.
 | Export This List | ⌘E |
 
 ## Version History
+
+### 2.20 (Build 49) — 2026-12-18 (beta)
+
+- Selected-file preview and metadata inspection, hide/show panel and separate details windows.
+- Cached visible-row availability icons, sortable data columns and saved column choices.
+- Easier long-path reading/copying and grouped Search Actions.
+- Sidebar Edit opens the right-clicked server’s form directly.
+- [Full release notes](RELEASE-NOTES-2.20.md).
 
 ### 2.19 (Build 43) — 2026-11-30 (beta)
 - One **Export** menu: This List, Folder List, Files, All Folder Sizes, Projects Only, and Projects and Barcodes, with a save dialog, **Reveal in Finder** and **Open**
