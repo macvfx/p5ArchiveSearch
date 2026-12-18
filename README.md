@@ -9,6 +9,10 @@ A native macOS application for browsing and searching Archiware P5 Archive Index
 
 P5 Archive Search provides a modern SwiftUI interface for exploring the contents of Archiware P5 Archive indexes. Browse through archived directories, recursively analyze entire folder structures, and maintain a local SQLite database of indexed items for fast offline searching.
 
+## Release notes
+
+[Release notes by version](release-notes/README.md) are grouped in their own folder.
+
 ## Features
 
 ### Browse Archive Indexes
@@ -324,7 +328,7 @@ changed on the server, do not trust the new one.
 - Native video-preview controls alongside images, in the inspector and separate details window.
 - Metadata appears while media loads; playback starts paused and stops when the inspector closes.
 - Existing authentication, certificate trust and redirect refusal retained for media downloads.
-- [Full release notes](RELEASE-NOTES-2.21.md).
+- [Full release notes](release-notes/RELEASE-NOTES-2.21.md).
 
 ### 2.20 (Build 49) — 2026-12-18 (beta)
 
@@ -332,7 +336,7 @@ changed on the server, do not trust the new one.
 - Cached visible-row availability icons, sortable data columns and saved column choices.
 - Easier long-path reading/copying and grouped Search Actions.
 - Sidebar Edit opens the right-clicked server’s form directly.
-- [Full release notes](RELEASE-NOTES-2.20.md).
+- [Full release notes](release-notes/RELEASE-NOTES-2.20.md).
 
 ### 2.19 (Build 43) — 2026-11-30 (beta)
 - One **Export** menu: This List, Folder List, Files, All Folder Sizes, Projects Only, and Projects and Barcodes, with a save dialog, **Reveal in Finder** and **Open**
