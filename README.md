@@ -16,8 +16,10 @@ Navigate through P5 archive index inventory with a familiar file browser interfa
 
 ### Previews, metadata and table controls
 
-Select a file in Browse or Search DB to inspect its preview and populated metadata using the index’s
-labels and order. Hide the side panel with its table button or **⇧⌘I**; double-click a file to open a
+Select a file in Browse or Search DB to inspect its image or video preview and populated metadata
+using the index’s labels and order. Movies use native play/pause, seek, volume and full-screen
+controls. They start paused and stop when selection changes or the inspector closes. Metadata
+appears while the preview downloads. Hide the side panel with its table button or **⇧⌘I**; double-click a file to open a
 separate, resizable details window. Folders still open on double-click.
 
 The **Info** column checks visible files in the background: picture and tag icons show attached
@@ -26,6 +28,11 @@ not yet checked, and a warning means the check failed. Hover for counts and chec
 a bounded session cache, allow two background operations, and cancel offscreen work. They do not
 download images or crawl the whole index. An attached preview is not proof that its image loads;
 populated metadata does not imply completeness or verification.
+
+Movie playback uses a private temporary local copy, downloaded through the existing authenticated,
+certificate-aware preview loader with redirects refused. AVKit receives no server URL or credentials;
+external references, playlists and external playback are disabled. Image previews remain supported.
+Limits are 16 MB per image and 256 MB per movie; movie formats/codecs must be playable by macOS.
 
 Data columns sort naturally for text, numerically for sizes, and by parsed dates; unknown values
 stay last in either direction. **Columns** saves Browse and Search visibility choices separately;
@@ -311,6 +318,13 @@ changed on the server, do not trust the new one.
 | Export This List | ⌘E |
 
 ## Version History
+
+### 2.21 (Build 51) — video previews (beta)
+
+- Native video-preview controls alongside images, in the inspector and separate details window.
+- Metadata appears while media loads; playback starts paused and stops when the inspector closes.
+- Existing authentication, certificate trust and redirect refusal retained for media downloads.
+- [Full release notes](RELEASE-NOTES-2.21.md).
 
 ### 2.20 (Build 49) — 2026-12-18 (beta)
 
