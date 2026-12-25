@@ -13,6 +13,20 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 
 [Release notes by version](release-notes/README.md) are grouped in their own folder.
 
+## P5 Archive Search 2.24 (build 62)
+
+[Download 2.24](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.24%2B62) · [Release notes](release-notes/RELEASE-NOTES-2.24.md) · [User guide](USER_GUIDE.md)
+
+- Check previews and metadata during Analyse for Outputs/Exports/Masters rules, or check any selected directory. Missing, broken and unverified previews remain distinct.
+- Fix All or Fix Selected uses matching accessible originals first, with shared scratch as the fallback for online-media restores. New sessions retry historical failures; Remaining skips only work processed in that session.
+- Local stills use ImageIO; video frames use ffmpeg PNG extraction followed by ImageIO JPEG encoding. Choose 320/640/1280 pixels on the longest edge, default 640, without upscaling.
+- Per-file and batch logs distinguish confirmed repairs, metadata-only outcomes, no-preview results and restore failures. Weekly CSV/HTML exception reports use saved observations while the app is running.
+- Healthy previews, populated/protected metadata and original files are preserved. Running jobs and uncertain writes are retained for monitoring/readback or reconciliation rather than blindly resubmitted.
+
+FCP proxy symbolic links and Finder aliases may contain references rather than decodable media. They are not automatically followed/relinked and can produce no-preview, source-validation or restore failures without proving the referenced media corrupt. P5 may supply an incomplete restore count without a detailed per-file cause. See the [tested workflow and alias limitations](USER_GUIDE.md#tested-workflow-and-fcp-proxy-alias-limitations).
+
+The universal app and DMG are Developer ID signed, notarized and stapled. Operator feedback and 132 automated tests cover the documented workflow; they do not certify every media format, NAS mapping or LTO recovery path.
+
 ## Features
 
 ### Browse Archive Indexes
@@ -143,8 +157,7 @@ Server passwords are stored securely in the macOS Keychain, never in plain text.
 - Archiware P5 server with REST API enabled
 - Network access to the P5 server
 
-Nothing else. Since 2.6 the app writes its CSVs itself and launches no subprocesses, so `jq` is no
-longer required.
+Browsing/searching and CSV export do not require `jq`. Preview/metadata repair uses the selected processing worker: local supported stills use built-in ImageIO; video metadata/frame extraction requires configured ffprobe/ffmpeg tools. Restores and staged previews need correctly mapped shared storage when worker, restore client and P5 server use different paths.
 
 ## Quick Start
 
@@ -154,9 +167,9 @@ longer required.
    - IP Address: The P5 server IP or hostname
    - Protocol: HTTP or HTTPS (HTTPS moves the port to 8443)
    - Port: Usually `8000`
-   - Archive Index: The index to query (e.g., `Default-Archive`)
+   - Archive Index: The index to query (e.g., `Example-Archive`)
    - Username/Password: Your P5 credentials
-3. **Enter a Starting Path** - Type a path like `/Volumes/YourVolume`, or leave the path at `/` to list the top of the index. For an imported-volumes index the top is its volume labels: see [Imported Volumes](#imported-volumes)
+3. **Enter a Starting Path** - Type a path like `/Volumes/Example_Archive`, or leave the path at `/` to list the top of the index. For an imported-volumes index the top is its volume labels: see [Imported Volumes](#imported-volumes)
 4. **Browse or Analyze**:
    - Click **Browse** to view the contents of that path
    - Click **Analyze** to recursively scan all subdirectories
@@ -323,6 +336,13 @@ changed on the server, do not trust the new one.
 
 ## Version History
 
+### 2.24 (Build 62) — previews, metadata and exception reports
+
+- Configurable directory checks, fresh Fix All/Fix Selected sessions, original-first/shared-scratch repair, clear per-file outcomes and saved batch reports.
+- Native still-image previews and video PNG-to-ImageIO JPEG generation, with strict validation.
+- Weekly saved-result reports, restore diagnostics and documented FCP proxy-alias limitations.
+- [Full release notes](release-notes/RELEASE-NOTES-2.24.md).
+
 ### 2.21 (Build 51) — video previews (beta)
 
 - Native video-preview controls alongside images, in the inspector and separate details window.
@@ -359,7 +379,7 @@ changed on the server, do not trust the new one.
 
 ### 2.16 (Build 32) — 2026-11-15 (beta)
 - Choosing another server in the sidebar starts **Browse** at that server's root, instead of asking it for the folder the previous server was in
-- The path field shows the path with its leading slash (`/Volumes/YourVolume`, and `/` for the top of the index) instead of a separate `/` beside it
+- The path field shows the path with its leading slash (`/Volumes/Example_Archive`, and `/` for the top of the index) instead of a separate `/` beside it
 - **Root** in the breadcrumb lists the top of the index instead of only clearing the path
 
 ### 2.15 (Build 31) — 2026-11-15 (beta)
