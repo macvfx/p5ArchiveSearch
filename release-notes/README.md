@@ -3,6 +3,7 @@
 Versioned release notes are kept in this folder. Published release downloads remain on the
 [GitHub Releases page](https://github.com/macvfx/p5ArchiveSearch/releases).
 
+- [2.25](RELEASE-NOTES-2.25.md)
 - [2.24](RELEASE-NOTES-2.24.md)
 - [2.21](RELEASE-NOTES-2.21.md)
 - [2.20](RELEASE-NOTES-2.20.md)

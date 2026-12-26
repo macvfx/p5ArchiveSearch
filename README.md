@@ -13,19 +13,18 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 
 [Release notes by version](release-notes/README.md) are grouped in their own folder.
 
-## P5 Archive Search 2.24 (build 62)
+## P5 Archive Search 2.25 (build 71)
 
-[Download 2.24](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.24%2B62) · [Release notes](release-notes/RELEASE-NOTES-2.24.md) · [User guide](USER_GUIDE.md)
+[Download 2.25](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.25%2B71) · [Release notes](release-notes/RELEASE-NOTES-2.25.md) · [User guide](USER_GUIDE.md)
 
-- Check previews and metadata during Analyse for Outputs/Exports/Masters rules, or check any selected directory. Missing, broken and unverified previews remain distinct.
-- Fix All or Fix Selected uses matching accessible originals first, with shared scratch as the fallback for online-media restores. New sessions retry historical failures; Remaining skips only work processed in that session.
-- Local stills use ImageIO; video frames use ffmpeg PNG extraction followed by ImageIO JPEG encoding. Choose 320/640/1280 pixels on the longest edge, default 640, without upscaling.
-- Per-file and batch logs distinguish confirmed repairs, metadata-only outcomes, no-preview results and restore failures. Weekly CSV/HTML exception reports use saved observations while the app is running.
-- Healthy previews, populated/protected metadata and original files are preserved. Running jobs and uncertain writes are retained for monitoring/readback or reconciliation rather than blindly resubmitted.
+- **Check previews and metadata** in any folder, or in folders named Outputs, Exports or Masters during Analyse. Missing, broken, black and unverified previews are separate results.
+- **Find partly filled metadata.** A button for each empty field lists the files, and **Fill Empty Fields** fills them. Filled fields are never changed.
+- **Fix All** repairs every file with a missing or broken preview, no metadata, or both. **Replace Previews** makes new ones for files you select, such as black previews.
+- **Originals first.** A matching original on storage is read there. Otherwise P5 restores the file from online media to shared scratch storage. Offline tapes need loading by hand.
+- **Not media.** Finder aliases, symbolic links and items too small to be video are recognised and left out of Fix All. They are not followed to the media they point to.
+- **Clear results.** The file being repaired is highlighted, each file says what happened, and logs, batch reports and weekly CSV/HTML reports are saved.
 
-FCP proxy symbolic links and Finder aliases may contain references rather than decodable media. They are not automatically followed/relinked and can produce no-preview, source-validation or restore failures without proving the referenced media corrupt. P5 may supply an incomplete restore count without a detailed per-file cause. See the [tested workflow and alias limitations](USER_GUIDE.md#tested-workflow-and-fcp-proxy-alias-limitations).
-
-The universal app and DMG are Developer ID signed, notarized and stapled. Operator feedback and 132 automated tests cover the documented workflow; they do not certify every media format, NAS mapping or LTO recovery path.
+See the [tested workflow and alias limitations](USER_GUIDE.md#tested-workflow-and-fcp-proxy-alias-limitations). The universal app and DMG are Developer ID signed and notarized.
 
 ## Features
 
@@ -335,6 +334,14 @@ changed on the server, do not trust the new one.
 | Export This List | ⌘E |
 
 ## Version History
+
+### 2.25 (Build 71) — better previews and partly filled metadata (beta)
+
+- Finds files with some metadata missing, by field, and fills the empty fields.
+- Fix All also covers files that need only metadata. Replace Previews remakes black or unwanted previews.
+- Good ProRes previews are no longer reported as broken, and new previews avoid black frames.
+- Aliases, links and other items that are not media are skipped. The file being repaired is highlighted.
+- [Full release notes](release-notes/RELEASE-NOTES-2.25.md).
 
 ### 2.24 (Build 62) — previews, metadata and exception reports
 
