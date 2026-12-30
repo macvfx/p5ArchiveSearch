@@ -13,18 +13,16 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 
 [Release notes by version](release-notes/README.md) are grouped in their own folder.
 
-## P5 Archive Search 2.25 (build 71)
+## P5 Archive Search 2.29 (build 75)
 
-[Download 2.25](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.25%2B71) · [Release notes](release-notes/RELEASE-NOTES-2.25.md) · [User guide](USER_GUIDE.md)
+[Download 2.29](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.29%2B75) · [Release notes](release-notes/RELEASE-NOTES-2.29.md) · [User guide](USER_GUIDE.md)
 
-- **Check previews and metadata** in any folder, or in folders named Outputs, Exports or Masters during Analyse. Missing, broken, black and unverified previews are separate results.
-- **Find partly filled metadata.** A button for each empty field lists the files, and **Fill Empty Fields** fills them. Filled fields are never changed.
-- **Fix All** repairs every file with a missing or broken preview, no metadata, or both. **Replace Previews** makes new ones for files you select, such as black previews.
-- **Originals first.** A matching original on storage is read there. Otherwise P5 restores the file from online media to shared scratch storage. Offline tapes need loading by hand.
-- **Not media.** Finder aliases, symbolic links and items too small to be video are recognised and left out of Fix All. They are not followed to the media they point to.
-- **Clear results.** The file being repaired is highlighted, each file says what happened, and logs, batch reports and weekly CSV/HTML reports are saved.
+- **Correct names from P5 8.0.7.** Files and folders with `+` or `:` in their names are read, scanned and restored correctly. If you scanned an 8.0.7 server with an earlier version, delete those results and scan again.
+- **User Guide with a sidebar** of topics, under Help (⌘?).
+- **Use the original folder** works for several items from the same folder.
+- **Restore records.** Restore History shows the full path and archive entry and exports CSV, and restores are written to the daily log. **Tools ▸ Reveal Logs** shows the file.
 
-See the [tested workflow and alias limitations](USER_GUIDE.md#tested-workflow-and-fcp-proxy-alias-limitations). The universal app and DMG are Developer ID signed and notarized.
+The universal app and DMG are Developer ID signed and notarized.
 
 ## Features
 
@@ -57,6 +55,17 @@ stay last in either direction. **Columns** saves Browse and Search visibility ch
 **Copy Path(s)** from the row context menu. Search’s **Actions** menu groups barcode and local
 database maintenance commands.
 
+### Check and repair previews and metadata
+
+- **Check previews and metadata** in any folder, or in folders named Outputs, Exports or Masters during Analyse. Missing, broken, black and unverified previews are separate results.
+- **Find partly filled metadata.** A button for each empty field lists the files, and **Fill Empty Fields** fills them. Filled fields are never changed.
+- **Fix All** repairs every file with a missing or broken preview, no metadata, or both. **Replace Previews** makes new ones for files you select, such as black previews.
+- **Originals first.** A matching original on storage is read there. Otherwise P5 restores the file from online media to shared scratch storage. Offline tapes need loading by hand.
+- **Not media.** Finder aliases, symbolic links and items too small to be video are recognised and left out of Fix All. They are not followed to the media they point to.
+- **Clear results.** The file being repaired is highlighted, each file says what happened, and logs, batch reports and weekly CSV/HTML reports are saved.
+
+See the [tested workflow and alias limitations](USER_GUIDE.md#tested-workflow-and-fcp-proxy-alias-limitations).
+
 ### Recursive Analysis
 The **Analyze** feature recursively scans all subdirectories from a starting path, automatically indexing every file and folder to the local database. This allows you to build a complete searchable inventory of your archive without manually browsing each folder.
 
@@ -80,7 +89,7 @@ the job to completion.
 - The volume's **location** field is shown as the operator wrote it, which on sites without a
   barcode reader is the only clue to which tape is needed
 - Long jobs keep being watched, and a restore interrupted by quitting the app is picked up again
-- Every restore the app has asked for is kept, including ones that did not finish
+- Every restore the app has asked for is kept, including ones that did not finish, with its full path and archive entry, and can be exported as CSV
 - Select several files or folders and restore them together to one destination, chosen by typing,
   dropping a folder or **Choose…**
 - Restores are queued and sent to P5 one at a time, so you can keep searching while they run
@@ -334,6 +343,14 @@ changed on the server, do not trust the new one.
 | Export This List | ⌘E |
 
 ## Version History
+
+### 2.29 (Build 75) — P5 8.0.7 names, restore records and guide sidebar (beta)
+
+- Names with `+` or `:` from P5 8.0.7 are read correctly. Scan 8.0.7 servers again after updating.
+- Restore several items from one folder back to that folder with one click.
+- Restore History shows the full path and archive entry and exports CSV; restores and mismatched P5 names are written to the daily log.
+- The in-app User Guide has a sidebar of topics.
+- [Full release notes](release-notes/RELEASE-NOTES-2.29.md). Includes the changes from 2.26 to 2.28, which were not published.
 
 ### 2.25 (Build 71) — better previews and partly filled metadata (beta)
 

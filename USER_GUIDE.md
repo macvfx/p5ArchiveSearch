@@ -1,8 +1,17 @@
 # P5 Archive Search — user guide
 
-Version 2.25 (build 71). This mirrors the in-app guide under **Help ▸ P5 Archive Search User Guide** (⌘?).
+Version 2.29 (build 75). This mirrors the in-app guide under **Help ▸ P5 Archive Search User Guide** (⌘?).
 Change both together: the in-app guide is what most people read, and a guide that disagrees with
 the app is worse than none.
+
+## Contents
+
+- **Start here:** [What it's for](#what-its-for) · [Quick start](#quick-start) · [Demo Mode](#demo-mode) · [Getting help](#getting-help)
+- **Find files:** [Browsing](#browsing) · [Table columns, sorting and paths](#table-columns-sorting-and-paths) · [Preview and metadata](#preview-and-metadata) · [Movie previews](#movie-previews) · [Tapes and barcodes](#tapes-and-barcodes) · [Imported volumes](#imported-volumes)
+- **Restore:** [Restoring](#restoring)
+- **Previews & Metadata:** [Previews & Metadata and weekly reports](#previews--metadata-and-weekly-reports)
+- **Servers:** [Servers and their names](#servers-and-their-names) · [HTTP or HTTPS](#http-or-https) · [When a server's certificate changes](#when-a-servers-certificate-changes) · [Scheduled scans](#scheduled-scans)
+- **Export and records:** [Exporting](#exporting) · [Where things are kept](#where-things-are-kept) · [The two logs](#the-two-logs)
 
 ## What it's for
 
@@ -11,7 +20,307 @@ search across every server you have configured without waiting on P5 — includi
 server is switched off. For each item it can show the volume and the printed barcode, so you know
 which tape to fetch.
 
-It can also **restore**, one file or one whole folder at a time — see *Restoring* below.
+It can also **restore** files and folders, one at a time or several together: see [Restoring](#restoring).
+
+## Quick start
+
+1. **Add a server.** Manage Servers ▸ Add. Enter an alias, address, port, username, API version and
+   archive index, and save the password. The alias is a display name; two servers cannot share one.
+   Right-click a server in the sidebar for **Edit…** (opens that server’s edit form)
+   and **Delete…** (asks whether to also delete that server's indexed inventory).
+2. **Pick a starting point.** In Browse, use the drive icon beside the path field to start at
+   `Volumes` or `mnt` — the usual mount points for macOS and Linux clients. Or leave the path at `/`
+   and click **Browse** to list the top of the index. An imported-volumes index has its volume
+   labels at the top: see [Imported volumes](#imported-volumes).
+3. **Browse or analyze.** Browse lists one level at a time. Analyze scans a whole subtree
+   recursively and saves it locally, which is what makes searching fast later.
+4. **Search the database.** Switch to Search DB to search everything scanned, across every server,
+   by name or path. Results show the volume and barcode when known. **Delete just some rows** by
+   selecting them — click one, shift-click a range, or cmd-click a scattered selection — then
+   Delete/Backspace, right-click, or the trash button that appears while something is selected.
+5. **Resolve barcodes.** These resolve automatically after an analyze. *Fetch Barcodes* re-runs it
+   for the current results.
+
+## Demo Mode
+
+Manage Servers ▸ Add, then turn on Demo Mode and pick a scenario. A demo server answers with
+made-up index contents instead of talking to a real P5 server — no address, credentials or
+network connection needed. Analyze and Search work exactly as they would against a real server;
+only where the data comes from is different. Useful for a presentation or a screenshot; a demo
+server never leaves this Mac and connects nowhere.
+
+## Getting help
+
+The in-app guide has a sidebar of topics and opens at the one you last read. **Help ▸ What's New** lists the highlights of each version. Its **Release Notes** button opens the
+full notes for every release in your browser, and **User Guide** opens the in-app guide
+(**Help ▸ P5 Archive Search User Guide**, ⌘?). The website is code.matx.ca.
+
+## Browsing
+
+- **Starting roots.** `Volumes` covers external volumes and production storage on macOS clients;
+  `mnt` covers P5 and other Linux clients. A site using something else can type it in.
+- **The path field shows the path with its leading slash**, `/Volumes/MyServer`, and `/` alone is
+  the top of the index. A path typed or pasted without the slash is accepted and gains one. Stored
+  paths (scan paths, the database, exports) omit it, because the request supplies one.
+- **Each server starts at its own top.** Choosing another server in the sidebar clears the path
+  and the listing, so Browse lists that server's root, not the folder the last server was in.
+- **File Size and Folder Size.** Only one is filled per row: a file has a file size, a directory has
+  a folder size once analyzed.
+- **Folders and the Archived, Volume/Media, Barcode and Modified columns.** P5 lists many folders
+  without a volume of their own, even though everything in them is archived. Such a folder shows a
+  green tick with its own archive date when P5 sent one; without one, Archived is a dash. Once the
+  folder has been analyzed, Archived shows the newest archive date of what is inside, because a
+  folder's own date is usually that of its first file. Hover to see the first date when it was an
+  earlier day. Analyzing also
+  fills in the volumes and barcodes those entries are on and the newest modification date of its
+  files. Hover a cell to see that it came from the last scan. An orange x
+  appears only on a file the index lists without a volume. Folders analyzed before version 2.14
+  need analyzing again (Resume off) to fill these in.
+- **Analyze** reports folders scanned, items indexed and total size, then resolves barcodes for the
+  volumes it found.
+- **Scan History.** **Tools ▸ Scan History…** lists every Analyze run, newest first: when it was
+  started, the folder, how long it took, the size it read, folders, items and errors, and whether it
+  completed, was stopped, or was interrupted by a quit or crash (no duration is known for those).
+  **Export CSV** saves the list with the duration in seconds and the size in bytes and TB. A resumed
+  run counts only what it read itself, not the folders it skipped. Runs from before version 2.14 are
+  not listed.
+- **Moving an index to another Mac.** **Tools ▸ Export Database…** saves one server's index, or
+  every server's, to a single `.p5searchdb` file: the inventory, the analyzed folder sizes and
+  what was found in them, the volume barcodes and, if you leave them ticked, the scan history and
+  the server's connection details. On the other Mac, **Tools ▸ Import Database…** reads the file
+  and lists the servers in it. Each one can be included or left out and given a different name.
+  Importing under a name that already has items replaces them, and the sheet says how many; other
+  servers are left alone. A server that is not set up on that Mac is added to the sidebar from the
+  connection details, with an orange dot until you enter its password in **Manage Servers**; an
+  HTTPS server will ask you to check its certificate the first time, as any new server does.
+  Importing under a new name adds a second entry for the same P5 server. The file holds every
+  path and file name in the index, so treat it as you would the archive index, and with
+  connection details it also names the server's address and user. It never holds passwords,
+  restore history or the configuration log. Without connection details nothing is added to the
+  sidebar: the items are in Search DB, and browsing or restoring needs the server added under the
+  same name. An import is a copy
+  of what the other Mac knew when the file was made, and browsing or analyzing brings it up to
+  date. Import is unavailable while Analyze is running.
+- **Analyzing a whole index.** Pointing Analyze at a root takes as long as it takes, and the app stays
+  usable while it runs. Each folder's size is saved as soon as that folder is finished, so Stop (or a
+  crash, or quitting) loses nothing already done. Tick **Resume** next to Analyze and run it again
+  from the same path to continue: folders the interrupted run finished are skipped. Leave Resume off
+  for a fresh scan, which also refreshes everything. A folder with an unreadable subfolder is saved as
+  *Partial* and is walked again on resume.
+- **Analyze or Resume?** Both keep everything they find, and neither creates duplicates: rows are
+  keyed on server, index, path and name, so running Analyze again updates rows that already exist
+  and adds new ones. Nothing is deleted when a run starts, so an item removed from the archive
+  since stays in the local database until you delete it. The only difference is which folders are
+  asked of P5 again:
+
+  | Situation | Use | Why |
+  |---|---|---|
+  | You pressed Stop, or the app quit, partway through | **Resume** | Skips the folders the interrupted run finished; only the rest are read |
+  | A scan finished and you want anything archived since | **Analyze** (Resume off) | Resume would skip every folder as already finished and find nothing new |
+  | A scan finished with *Partial* folders and you want to retry them | **Resume** | Only folders that were not complete are read again |
+
+  A skipped folder still adds its saved size and file count to the totals, so the roll-up numbers
+  come out the same. Resume only applies to the same server, index and starting path; for any
+  other path there is nothing to resume and Analyze starts fresh, saying so in the log. Running
+  Analyze with Resume off starts a new run, and that run replaces the resume point of the earlier
+  one for that path.
+- **The log** shows the most recent lines only. Everything is also written to a file per day in
+  `~/Library/Application Support/P5ArchiveSearch/Logs/`.
+
+### Names with + from P5 8.0.7
+
+P5 8.0.7 can list `A+B.mov` as `A B.mov`. Since version 2.26 the app reads names from P5's `path`,
+which is right. If you scanned an 8.0.7 server with an earlier version, delete those results and scan
+again: a new scan alone does not remove the wrong names. Results from 8.0.6 are fine.
+
+## Table columns, sorting and paths
+
+Click a data-column header to sort; click again to reverse it. Names, types, paths, sizes,
+volumes, barcodes and dates are sortable in Browse; Search also sorts Server and Index and now
+includes Modified. **Info** stays unsortable because it checks only visible files. Sizes use
+numeric byte counts, names/barcodes use natural ordering, and dates use parsed timestamps.
+Unknown values remain last in both directions. Folder size, dates, volumes and barcodes use
+the same scan aggregates shown in the cells, including values updated by a new scan.
+
+Use **Columns** to show or hide optional columns. Browse and Search save their choices
+separately; Name stays visible. **Reset Table** restores the default columns and sort. Hiding an
+active sort column removes it from sorting; if no sort remains, Name becomes the sort column.
+
+Paths have more default space and truncate in the middle. Hover to see the full path, or
+right-click selected rows and choose **Copy Path / Copy Paths** to copy complete paths in table
+order. Search groups **Fetch Barcodes**, **Delete Selected Records…**, and **Clear Database…**
+in **Actions**; deletion still requires its existing confirmation and affects local records.
+Selection counts show only rows in the current results.
+
+## Preview and metadata
+
+The **Info** column checks visible file rows in the background after scrolling settles. A filled
+picture icon means P5 lists an attached preview; a filled tag means at least one metadata field
+has a value. Faint outlines mean the check found neither for that indicator. A tiny dot means not
+yet checked, and a warning icon means the check failed. Hover for the populated-field count,
+check time, or error. An attached preview has not yet been downloaded or validated as an image.
+
+Checks continue with the side panel hidden. They use a shared, bounded session cache: successful
+availability checks are reused for five minutes, and failed checks have a 30-second retry cooldown.
+Stale results are checked when the row becomes visible again. Opening or refreshing the inspector
+updates the same indicators. Up to two background checks run together; offscreen work is cancelled.
+The icons do not download preview images, fetch field labels, or crawl the entire index. Folders
+are not checked. Metadata availability means populated fields, not completeness or verification.
+
+Use the **Preview and Metadata** button beside the table’s export menu to hide or show the side
+panel and reclaim space for long paths. The setting is shared between Browse and Search and is
+remembered between launches. **View ▸ Show Preview and Metadata** (⇧⌘I) does the same.
+Double-click a file to open its preview and metadata in a separate, resizable window, even with
+the side panel hidden. Double-clicking a folder still navigates into it; **Browse parent folder**
+remains available in a Search result’s context menu.
+
+Select one file in **Browse** or **Search DB**. The right-hand panel checks its entry on the
+source P5 server and shows the attached preview and populated metadata fields, using the index's
+labels and field order. Turn on **Show empty fields** to include fields without values. Hover a
+field label to see its underlying key.
+
+Use the refresh button to check again after another app changes the entry. A preview can be
+attached even when its image cannot be loaded; the panel reports that separately and keeps the
+metadata visible. Missing passwords, unavailable servers and entries removed since the last scan
+are reported without changing the cached search results. Folders and multiple selections are not
+inspected. Demo servers do not supply preview images.
+
+The panel reads only. To add or repair previews and metadata, use **Check Previews & Metadata** on the
+folder: see [Previews & Metadata](#previews--metadata-and-weekly-reports).
+
+## Movie previews
+
+Select a file whose P5 clip is a video, or double-click it to open a details window. Once the preview
+has downloaded, use the native controls for play/pause, seeking, volume and full screen. Playback
+starts paused. Selecting another file, hiding the inspector or closing its window stops playback.
+Metadata appears before the media has finished loading; an image or video error leaves it visible.
+
+Images still display as before. Movies must be self-contained and playable by macOS; streaming
+playlists and external media references are unsupported. A video preview may take longer to load
+than a still. The limits are 16 MB per image and 256 MB per video. Playback uses a private temporary
+copy, which is removed after the preview is released. Authentication and certificate settings remain
+the same as for other preview requests. The Info column does not download videos.
+
+## Tapes and barcodes
+
+- The **volume** is P5's identifier for the medium; the **barcode** is what is printed on the tape
+  and what you use to find it on the shelf.
+- **An item spanning two tapes** is reported by P5 as two volume IDs in one field, such as
+  `11041 11042`. Both barcodes are shown, comma separated. Both tapes are needed to restore it.
+- **A partly resolved span shows no barcode** rather than one standing in for two. A half answer
+  would be worse than none.
+- **Tools ▸ Repair Multi-Volume Barcodes** combines spanned barcodes from data already cached. It
+  contacts no server, so it also works for servers that are no longer configured.
+
+## Imported volumes
+
+An index rooted at **volume labels**, such as Imported-Volumes, has no `Volumes` or `mnt` at its top:
+those return nothing. Its top level is the label of each volume, with the original folders inside.
+Browsing an empty path lists those labels, so you can open one without typing it. (P5 answers the
+bare index root with an error, so the app asks for it with an explicit `/`, which works.)
+
+Each index is its own server entry, so an imported-volumes index is added once per P5 server, the
+same way as any other index:
+
+1. **Add a server entry for the index.** Manage Servers ▸ Add. Use the same address, port, user and
+   password as your P5 server, and set **Archive Index** to `Imported-Volumes` (or whatever the
+   index is called). Give it its own alias, such as `Production P5 (Imported)`, because two servers
+   cannot share an alias and the cache is kept per alias and index.
+2. **Find the volumes.** In the same sheet, under Scan Paths, click **Find imported volumes…**. It
+   opens and searches at once. It lists the top level of the index, which is the labels, in one
+   request. If the server will not list it, the app falls back to trying each volume's label and
+   barcode as a top-level name, which takes a minute or two on a couple of hundred volumes and has a
+   **Stop** button. It only reads.
+3. **Add what it missed.** Only the fallback can miss a label (one with no volume record). If one is
+   missing, open **Add names by hand**, paste them one per line (copying the Name column from the index in the P5 web
+   interface works) and each is checked against the index. A name the index does not list is flagged
+   and left unticked.
+4. **Keep the ones you want.** Tick the labels and click **Add N as volumes**. They appear in Scan
+   Paths. A label two volumes share is flagged, because a label-rooted path cannot tell them apart.
+   Then **Save**.
+5. **Browse them.** The drive icon beside the path field keeps `Volumes` and `mnt` at the top and
+   lists this server's labels under *Imported volumes*. Pick one to open it.
+6. **Scan them into search.** Search only covers what has been scanned, so finding the labels does
+   not by itself make their files searchable. In the drive menu, **Scan all imported volumes into
+   search** analyzes each label in turn. Or Analyze from one label, or set a Background Scan
+   frequency so the scan paths are rescanned on a schedule.
+7. **Search.** Search DB then finds the files, filed under the server entry and its index.
+
+The labels belong to the server entry. Another P5 server with its own imported-volumes index gets
+its own entry and its own Find. Run **Find imported volumes…** again after new volumes are imported.
+
+- **A failed request says why**: the HTTP status and what it means, or the cause when there was no
+  answer. P5 answers a wrong password with HTTP 400, not 401, and the message says so.
+
+## Restoring
+
+Right-click an archived file or folder, in Browse or in Search DB, and choose **Restore from P5**.
+Select several with shift- or command-click to restore them together: the menu then reads
+**Restore N items from P5…**, one sheet confirms them all with one destination, and each becomes
+its own P5 job.
+The item is looked up in the archive first, so what you confirm is something that was actually
+found rather than something the app hopes exists. The sheet shows the server, index, source client,
+path and archive entry.
+
+- **The destination is on the P5 client, not necessarily this Mac.** You choose which client
+  receives it and type, drop or choose a folder. **Choose…** opens the Finder's folder dialog,
+  which can create a folder, but it names a folder on this Mac, so use it when the client is this
+  Mac and type the path for any other. `localhost` means the P5 server itself.
+- **Pick the restore client once.** The **P5 client** row chooses which client receives the files,
+  and the folder must exist on that client. **Make Default** remembers the choice for that server.
+  Without a default the sheet preselects `localhost`, the P5 server itself, when the server has one.
+  A restore to a client that does not have the folder fails in P5 with "no files or folders found".
+- **Restores are queued.** **Queue Restore** closes the sheet so you can keep searching. Queued
+  restores are sent to P5 one at a time, in order. **Tools ▸ Restore Queue…** shows each one's
+  status and progress, lets you remove one that is still waiting, and asks P5 to cancel one that
+  has been submitted. Items still waiting when you quit are not remembered; restores already with
+  P5 are picked up again next launch.
+- **Nothing is restored in place by default.** There is no default destination. *Use the original
+  folder* fills in the folder the items were archived from, and warns that anything there with the
+  same name is replaced. It appears when everything selected came from the same folder.
+- **A folder restores its whole subtree.** One request is sent and P5 does the recursion, including
+  items this app has never scanned — so a folder restore can be larger than the folder looks here.
+  It lands as a folder of its own name inside the destination.
+- **It is submitted once, and never retried.** A second request would be a second job and P5 would
+  run both. A submission that times out is reported as *delivery uncertain* rather than as a
+  failure; check P5's job list before asking again.
+- **Watching is not the job.** Progress shows P5's own phase and the tape or drive the job is
+  working on, because a tape restore spends most of its life finding, loading and spooling before
+  any bytes move. The app stops watching after a
+  while and says so; the job carries on. Asking P5 to cancel is a request, and P5 accepting it is
+  not the same as the job having stopped. Once P5 accepts, the queue shows *Cancelling*, and then
+  *Cancelled* when P5 stops listing the job, which is how P5 reports a cancellation. If P5 refuses
+  the request, the job was not cancelled and may still run.
+- **It tells you which tape it needs.** Before you queue it, the sheet asks P5 which volume the item
+  is on, whether it is online, and where it is. A restore from an offline tape is still worth
+  starting — P5 waits and asks for the tape — but you will know that is what is happening rather
+  than watching nothing move. An item spanning tapes needs all of them.
+  P5's **location** field is shown in its own right, not folded into the status: it is
+  operator-editable, and a site without a barcode reader may use it to record which cassette this
+  is, in which case it is the only thing identifying the tape someone has to fetch.
+- **It carries on without you.** A restore still running when you close the app is picked up again
+  next time it opens: the P5 job number is recorded as soon as P5 accepts it, so there is something
+  concrete to ask about. A job P5 has since pruned is reported as no longer listed, not as a
+  failure.
+- **Tools ▸ Restore History** lists every restore asked for, including the ones that did not finish,
+  with its full path and archive entry. **Export CSV** saves every restore on record.
+
+### Settings (⌘,)
+
+How long to keep watching a restore, and how often to check. The defaults suit a tape restore
+rather than a single file: watch for eight hours, check every four seconds at first and less often
+as the job goes on, down to once a minute. Set the watch to `0` to keep watching until the job
+finishes. Checking less often matters on a long job — over eight hours it is a few hundred requests
+rather than several thousand, to a server that is busy doing the actual work.
+
+The **Database** section shows how much disk the database takes, counting the recent changes kept
+beside the main file, and the items and scanned folders stored for each server. **Show in Finder**
+reveals the file. **Compact** gives back the space left behind by deleted items; a database that
+has had a lot deleted from it can be many times larger than what it still holds. The window may
+pause while it runs, and it is unavailable during Analyze.
+
+Not yet: restoring several separately chosen files in one go, resuming the watch after the app is
+closed, and checking the restored files against the catalogue.
 
 ## Previews & Metadata and weekly reports
 
@@ -155,328 +464,6 @@ FCP proxy references need special interpretation:
 
 Offline tapes still require manual loading. Missing previews/metadata, an alias outcome, online volume flags and successful enrichment are separate from checksum-based archive recovery verification. Coordinate other writers targeting the same entries.
 
-## Quick start
-
-1. **Add a server.** Manage Servers ▸ Add. Enter an alias, address, port, username, API version and
-   archive index, and save the password. The alias is a display name; two servers cannot share one.
-   Right-click a server in the sidebar for **Edit…** (opens that server’s edit form)
-   and **Delete…** (asks whether to also delete that server's indexed inventory).
-2. **Pick a starting point.** In Browse, use the drive icon beside the path field to start at
-   `Volumes` or `mnt` — the usual mount points for macOS and Linux clients. Or leave the path at `/`
-   and click **Browse** to list the top of the index. An imported-volumes index has its volume
-   labels at the top: see [Imported volumes](#imported-volumes).
-3. **Browse or analyze.** Browse lists one level at a time. Analyze scans a whole subtree
-   recursively and saves it locally, which is what makes searching fast later.
-4. **Search the database.** Switch to Search DB to search everything scanned, across every server,
-   by name or path. Results show the volume and barcode when known. **Delete just some rows** by
-   selecting them — click one, shift-click a range, or cmd-click a scattered selection — then
-   Delete/Backspace, right-click, or the trash button that appears while something is selected.
-5. **Resolve barcodes.** These resolve automatically after an analyze. *Fetch Barcodes* re-runs it
-   for the current results.
-
-## Movie previews
-
-Select a file whose P5 clip is a video, or double-click it to open a details window. Once the preview
-has downloaded, use the native controls for play/pause, seeking, volume and full screen. Playback
-starts paused. Selecting another file, hiding the inspector or closing its window stops playback.
-Metadata appears before the media has finished loading; an image or video error leaves it visible.
-
-Images still display as before. Movies must be self-contained and playable by macOS; streaming
-playlists and external media references are unsupported. A video preview may take longer to load
-than a still. The limits are 16 MB per image and 256 MB per video. Playback uses a private temporary
-copy, which is removed after the preview is released. Authentication and certificate settings remain
-the same as for other preview requests. The Info column does not download videos.
-
-## Table columns, sorting and paths
-
-Click a data-column header to sort; click again to reverse it. Names, types, paths, sizes,
-volumes, barcodes and dates are sortable in Browse; Search also sorts Server and Index and now
-includes Modified. **Info** stays unsortable because it checks only visible files. Sizes use
-numeric byte counts, names/barcodes use natural ordering, and dates use parsed timestamps.
-Unknown values remain last in both directions. Folder size, dates, volumes and barcodes use
-the same scan aggregates shown in the cells, including values updated by a new scan.
-
-Use **Columns** to show or hide optional columns. Browse and Search save their choices
-separately; Name stays visible. **Reset Table** restores the default columns and sort. Hiding an
-active sort column removes it from sorting; if no sort remains, Name becomes the sort column.
-
-Paths have more default space and truncate in the middle. Hover to see the full path, or
-right-click selected rows and choose **Copy Path / Copy Paths** to copy complete paths in table
-order. Search groups **Fetch Barcodes**, **Delete Selected Records…**, and **Clear Database…**
-in **Actions**; deletion still requires its existing confirmation and affects local records.
-Selection counts show only rows in the current results.
-
-## Preview and metadata
-
-The **Info** column checks visible file rows in the background after scrolling settles. A filled
-picture icon means P5 lists an attached preview; a filled tag means at least one metadata field
-has a value. Faint outlines mean the check found neither for that indicator. A tiny dot means not
-yet checked, and a warning icon means the check failed. Hover for the populated-field count,
-check time, or error. An attached preview has not yet been downloaded or validated as an image.
-
-Checks continue with the side panel hidden. They use a shared, bounded session cache: successful
-availability checks are reused for five minutes, and failed checks have a 30-second retry cooldown.
-Stale results are checked when the row becomes visible again. Opening or refreshing the inspector
-updates the same indicators. Up to two background checks run together; offscreen work is cancelled.
-The icons do not download preview images, fetch field labels, or crawl the entire index. Folders
-are not checked. Metadata availability means populated fields, not completeness or verification.
-
-Use the **Preview and Metadata** button beside the table’s export menu to hide or show the side
-panel and reclaim space for long paths. The setting is shared between Browse and Search and is
-remembered between launches. **View ▸ Show Preview and Metadata** (⇧⌘I) does the same.
-Double-click a file to open its preview and metadata in a separate, resizable window, even with
-the side panel hidden. Double-clicking a folder still navigates into it; **Browse parent folder**
-remains available in a Search result’s context menu.
-
-Select one file in **Browse** or **Search DB**. The right-hand panel checks its entry on the
-source P5 server and shows the attached preview and populated metadata fields, using the index's
-labels and field order. Turn on **Show empty fields** to include fields without values. Hover a
-field label to see its underlying key.
-
-Use the refresh button to check again after another app changes the entry. A preview can be
-attached even when its image cannot be loaded; the panel reports that separately and keeps the
-metadata visible. Missing passwords, unavailable servers and entries removed since the last scan
-are reported without changing the cached search results. Folders and multiple selections are not
-inspected. Demo servers do not supply preview images.
-
-The panel reads only. Preview repair and metadata changes belong in the tools that create them.
-Table thumbnails, metadata search and whole-index audits are separate features.
-
-## Demo Mode
-
-Manage Servers ▸ Add, then turn on Demo Mode and pick a scenario. A demo server answers with
-made-up index contents instead of talking to a real P5 server — no address, credentials or
-network connection needed. Analyze and Search work exactly as they would against a real server;
-only where the data comes from is different. Useful for a presentation or a screenshot; a demo
-server never leaves this Mac and connects nowhere.
-
-## Browsing
-
-- **Starting roots.** `Volumes` covers external volumes and production storage on macOS clients;
-  `mnt` covers P5 and other Linux clients. A site using something else can type it in.
-- **The path field shows the path with its leading slash**, `/Volumes/MyServer`, and `/` alone is
-  the top of the index. A path typed or pasted without the slash is accepted and gains one. Stored
-  paths (scan paths, the database, exports) omit it, because the request supplies one.
-- **Each server starts at its own top.** Choosing another server in the sidebar clears the path
-  and the listing, so Browse lists that server's root, not the folder the last server was in.
-- **File Size and Folder Size.** Only one is filled per row: a file has a file size, a directory has
-  a folder size once analyzed.
-- **Folders and the Archived, Volume/Media, Barcode and Modified columns.** P5 lists many folders
-  without a volume of their own, even though everything in them is archived. Such a folder shows a
-  green tick with its own archive date when P5 sent one; without one, Archived is a dash. Once the
-  folder has been analyzed, Archived shows the newest archive date of what is inside, because a
-  folder's own date is usually that of its first file. Hover to see the first date when it was an
-  earlier day. Analyzing also
-  fills in the volumes and barcodes those entries are on and the newest modification date of its
-  files. Hover a cell to see that it came from the last scan. An orange x
-  appears only on a file the index lists without a volume. Folders analyzed before version 2.14
-  need analyzing again (Resume off) to fill these in.
-- **Analyze** reports folders scanned, items indexed and total size, then resolves barcodes for the
-  volumes it found.
-- **Scan History.** **Tools ▸ Scan History…** lists every Analyze run, newest first: when it was
-  started, the folder, how long it took, the size it read, folders, items and errors, and whether it
-  completed, was stopped, or was interrupted by a quit or crash (no duration is known for those).
-  **Export CSV** saves the list with the duration in seconds and the size in bytes and TB. A resumed
-  run counts only what it read itself, not the folders it skipped. Runs from before version 2.14 are
-  not listed.
-- **Moving an index to another Mac.** **Tools ▸ Export Database…** saves one server's index, or
-  every server's, to a single `.p5searchdb` file: the inventory, the analyzed folder sizes and
-  what was found in them, the volume barcodes and, if you leave them ticked, the scan history and
-  the server's connection details. On the other Mac, **Tools ▸ Import Database…** reads the file
-  and lists the servers in it. Each one can be included or left out and given a different name.
-  Importing under a name that already has items replaces them, and the sheet says how many; other
-  servers are left alone. A server that is not set up on that Mac is added to the sidebar from the
-  connection details, with an orange dot until you enter its password in **Manage Servers**; an
-  HTTPS server will ask you to check its certificate the first time, as any new server does.
-  Importing under a new name adds a second entry for the same P5 server. The file holds every
-  path and file name in the index, so treat it as you would the archive index, and with
-  connection details it also names the server's address and user. It never holds passwords,
-  restore history or the configuration log. Without connection details nothing is added to the
-  sidebar: the items are in Search DB, and browsing or restoring needs the server added under the
-  same name. An import is a copy
-  of what the other Mac knew when the file was made, and browsing or analyzing brings it up to
-  date. Import is unavailable while Analyze is running.
-- **Analyzing a whole index.** Pointing Analyze at a root takes as long as it takes, and the app stays
-  usable while it runs. Each folder's size is saved as soon as that folder is finished, so Stop (or a
-  crash, or quitting) loses nothing already done. Tick **Resume** next to Analyze and run it again
-  from the same path to continue: folders the interrupted run finished are skipped. Leave Resume off
-  for a fresh scan, which also refreshes everything. A folder with an unreadable subfolder is saved as
-  *Partial* and is walked again on resume.
-- **Analyze or Resume?** Both keep everything they find, and neither creates duplicates: rows are
-  keyed on server, index, path and name, so running Analyze again updates rows that already exist
-  and adds new ones. Nothing is deleted when a run starts, so an item removed from the archive
-  since stays in the local database until you delete it. The only difference is which folders are
-  asked of P5 again:
-
-  | Situation | Use | Why |
-  |---|---|---|
-  | You pressed Stop, or the app quit, partway through | **Resume** | Skips the folders the interrupted run finished; only the rest are read |
-  | A scan finished and you want anything archived since | **Analyze** (Resume off) | Resume would skip every folder as already finished and find nothing new |
-  | A scan finished with *Partial* folders and you want to retry them | **Resume** | Only folders that were not complete are read again |
-
-  A skipped folder still adds its saved size and file count to the totals, so the roll-up numbers
-  come out the same. Resume only applies to the same server, index and starting path; for any
-  other path there is nothing to resume and Analyze starts fresh, saying so in the log. Running
-  Analyze with Resume off starts a new run, and that run replaces the resume point of the earlier
-  one for that path.
-- **The log** shows the most recent lines only. Everything is also written to a file per day in
-  `~/Library/Application Support/P5ArchiveSearch/Logs/`.
-
-## Volumes, tapes and barcodes
-
-- The **volume** is P5's identifier for the medium; the **barcode** is what is printed on the tape
-  and what you use to find it on the shelf.
-- **An item spanning two tapes** is reported by P5 as two volume IDs in one field, such as
-  `11041 11042`. Both barcodes are shown, comma separated. Both tapes are needed to restore it.
-- **A partly resolved span shows no barcode** rather than one standing in for two. A half answer
-  would be worse than none.
-- **Tools ▸ Repair Multi-Volume Barcodes** combines spanned barcodes from data already cached. It
-  contacts no server, so it also works for servers that are no longer configured.
-
-## Imported volumes
-
-An index rooted at **volume labels**, such as Imported-Volumes, has no `Volumes` or `mnt` at its top:
-those return nothing. Its top level is the label of each volume, with the original folders inside.
-Browsing an empty path lists those labels, so you can open one without typing it. (P5 answers the
-bare index root with an error, so the app asks for it with an explicit `/`, which works.)
-
-Each index is its own server entry, so an imported-volumes index is added once per P5 server, the
-same way as any other index:
-
-1. **Add a server entry for the index.** Manage Servers ▸ Add. Use the same address, port, user and
-   password as your P5 server, and set **Archive Index** to `Imported-Volumes` (or whatever the
-   index is called). Give it its own alias, such as `Production P5 (Imported)`, because two servers
-   cannot share an alias and the cache is kept per alias and index.
-2. **Find the volumes.** In the same sheet, under Scan Paths, click **Find imported volumes…**. It
-   opens and searches at once. It lists the top level of the index, which is the labels, in one
-   request. If the server will not list it, the app falls back to trying each volume's label and
-   barcode as a top-level name, which takes a minute or two on a couple of hundred volumes and has a
-   **Stop** button. It only reads.
-3. **Add what it missed.** Only the fallback can miss a label (one with no volume record). If one is
-   missing, open **Add names by hand**, paste them one per line (copying the Name column from the index in the P5 web
-   interface works) and each is checked against the index. A name the index does not list is flagged
-   and left unticked.
-4. **Keep the ones you want.** Tick the labels and click **Add N as volumes**. They appear in Scan
-   Paths. A label two volumes share is flagged, because a label-rooted path cannot tell them apart.
-   Then **Save**.
-5. **Browse them.** The drive icon beside the path field keeps `Volumes` and `mnt` at the top and
-   lists this server's labels under *Imported volumes*. Pick one to open it.
-6. **Scan them into search.** Search only covers what has been scanned, so finding the labels does
-   not by itself make their files searchable. In the drive menu, **Scan all imported volumes into
-   search** analyzes each label in turn. Or Analyze from one label, or set a Background Scan
-   frequency so the scan paths are rescanned on a schedule.
-7. **Search.** Search DB then finds the files, filed under the server entry and its index.
-
-The labels belong to the server entry. Another P5 server with its own imported-volumes index gets
-its own entry and its own Find. Run **Find imported volumes…** again after new volumes are imported.
-
-- **A failed request says why**: the HTTP status and what it means, or the cause when there was no
-  answer. P5 answers a wrong password with HTTP 400, not 401, and the message says so.
-
-## When a server's certificate changes
-
-A server pinned to one certificate that presents a different one is refused. The app shows a sheet
-once per server per session with the trusted and presented fingerprints, and what the server last
-reported (its P5 release and build, and when). **Review Certificate…** opens the certificate sheet;
-trust the new certificate only if you know why it changed. A P5 upgrade, a reinstall or a renewal
-can replace it, and so can something between this Mac and the server.
-
-The first time a server is selected in a session, the app reads its P5 release and build and, over
-HTTPS, its certificate, and keeps them with the server entry. A change is written to the
-configuration log. This is stored locally and sent to nobody.
-
-Double-click a server in **Manage Servers** to edit it.
-
-## Restoring
-
-Right-click an archived file or folder, in Browse or in Search DB, and choose **Restore from P5**.
-Select several with shift- or command-click to restore them together: the menu then reads
-**Restore N items from P5…**, one sheet confirms them all with one destination, and each becomes
-its own P5 job.
-The item is looked up in the archive first, so what you confirm is something that was actually
-found rather than something the app hopes exists. The sheet shows the server, index, source client,
-path and archive entry.
-
-- **The destination is on the P5 client, not necessarily this Mac.** You choose which client
-  receives it and type, drop or choose a folder. **Choose…** opens the Finder's folder dialog,
-  which can create a folder, but it names a folder on this Mac, so use it when the client is this
-  Mac and type the path for any other. `localhost` means the P5 server itself.
-- **Pick the restore client once.** The **P5 client** row chooses which client receives the files,
-  and the folder must exist on that client. **Make Default** remembers the choice for that server.
-  Without a default the sheet preselects `localhost`, the P5 server itself, when the server has one.
-  A restore to a client that does not have the folder fails in P5 with "no files or folders found".
-- **Restores are queued.** **Queue Restore** closes the sheet so you can keep searching. Queued
-  restores are sent to P5 one at a time, in order. **Tools ▸ Restore Queue…** shows each one's
-  status and progress, lets you remove one that is still waiting, and asks P5 to cancel one that
-  has been submitted. Items still waiting when you quit are not remembered; restores already with
-  P5 are picked up again next launch.
-- **Nothing is restored in place by default.** There is no default destination. *Use the original
-  folder* fills in the folder the item was archived from, and warns that anything there with the
-  same name is replaced.
-- **A folder restores its whole subtree.** One request is sent and P5 does the recursion, including
-  items this app has never scanned — so a folder restore can be larger than the folder looks here.
-  It lands as a folder of its own name inside the destination.
-- **It is submitted once, and never retried.** A second request would be a second job and P5 would
-  run both. A submission that times out is reported as *delivery uncertain* rather than as a
-  failure; check P5's job list before asking again.
-- **Watching is not the job.** Progress shows P5's own phase and the tape or drive the job is
-  working on, because a tape restore spends most of its life finding, loading and spooling before
-  any bytes move. The app stops watching after a
-  while and says so; the job carries on. Asking P5 to cancel is a request, and P5 accepting it is
-  not the same as the job having stopped. Once P5 accepts, the queue shows *Cancelling*, and then
-  *Cancelled* when P5 stops listing the job, which is how P5 reports a cancellation. If P5 refuses
-  the request, the job was not cancelled and may still run.
-- **It tells you which tape it needs.** Before you queue it, the sheet asks P5 which volume the item
-  is on, whether it is online, and where it is. A restore from an offline tape is still worth
-  starting — P5 waits and asks for the tape — but you will know that is what is happening rather
-  than watching nothing move. An item spanning tapes needs all of them.
-  P5's **location** field is shown in its own right, not folded into the status: it is
-  operator-editable, and a site without a barcode reader may use it to record which cassette this
-  is, in which case it is the only thing identifying the tape someone has to fetch.
-- **It carries on without you.** A restore still running when you close the app is picked up again
-  next time it opens: the P5 job number is recorded as soon as P5 accepts it, so there is something
-  concrete to ask about. A job P5 has since pruned is reported as no longer listed, not as a
-  failure.
-- **Tools ▸ Restore History** lists every restore asked for, including the ones that did not finish.
-
-### Settings (⌘,)
-
-How long to keep watching a restore, and how often to check. The defaults suit a tape restore
-rather than a single file: watch for eight hours, check every four seconds at first and less often
-as the job goes on, down to once a minute. Set the watch to `0` to keep watching until the job
-finishes. Checking less often matters on a long job — over eight hours it is a few hundred requests
-rather than several thousand, to a server that is busy doing the actual work.
-
-The **Database** section shows how much disk the database takes, counting the recent changes kept
-beside the main file, and the items and scanned folders stored for each server. **Show in Finder**
-reveals the file. **Compact** gives back the space left behind by deleted items; a database that
-has had a lot deleted from it can be many times larger than what it still holds. The window may
-pause while it runs, and it is unavailable during Analyze.
-
-Not yet: restoring several separately chosen files in one go, resuming the watch after the app is
-closed, and checking the restored files against the catalogue.
-
-## HTTP or HTTPS
-
-P5 answers the same requests two ways: in the clear on port 8000, and over TLS on port 8443. Which
-one a server offers is decided when P5 is installed, so **each server has its own Protocol
-setting** rather than there being one switch for the whole app.
-
-| | |
-|---|---|
-| **Leave it on HTTP** | What P5 uses unless TLS was deliberately enabled, and what every server added before 2.7 is set to. If you reach your servers over a VPN such as Tailscale or WireGuard, that connection is already encrypted before P5 sees it. |
-| **Switching to HTTPS** | Moves the port to 8443. A port you typed yourself is left alone. The server has to actually offer TLS there — not all do. |
-| **Check Certificate** | P5 ships a self-signed certificate macOS will not accept on its own, so HTTPS needs one decision from you. This shows the fingerprint and subject of the certificate the server really presents, and whether macOS trusts it. |
-| **Trusting it once** | Records that exact certificate for that server. If the server later presents a different one the connection is refused rather than quietly accepted. |
-| **A real certificate** | Needs nothing. Ordinary verification succeeds, nothing is pinned, and renewals keep working without asking again. |
-
-The setting applies everywhere the app talks to P5 — browsing, scanning, restoring and the
-orphaned-server check — not only to the screen it was set on.
-
-Sharing a server list carries the protocol but never a trusted certificate: that is a decision made
-on one machine about one server, and inheriting someone else's silently would defeat the point of
-making it.
-
 ## Servers and their names
 
 Cached items record which server they came from by identity — an internal id plus the address they
@@ -499,17 +486,40 @@ were scanned through — not only by name. That is what lets you rename a server
   index from the export but no password and no trusted certificate, and it scans manually until
   you set a frequency. The imported items are filed under it straight away.
 
-## The two logs
+## HTTP or HTTPS
 
-- **Activity Log** (Tools) — what the app has done this session: scans, browses, barcode lookups,
-  maintenance. It goes when the app quits, and also appears in the pane at the bottom of the main
-  window. Both views remain selectable and responsive when the session has accumulated many lines.
-  Analyze also writes its complete activity to a dated file in
-  `~/Library/Application Support/P5ArchiveSearch/Logs/`.
-- **Configuration Log** (Tools) — what has been changed, and when: servers added, renamed, edited or
-  removed, field by field, plus items identified, merged or repaired, and every database export
-  and import. It persists. **Passwords are never recorded**; a password change appears as an event
-  with no value, old or new.
+P5 answers the same requests two ways: in the clear on port 8000, and over TLS on port 8443. Which
+one a server offers is decided when P5 is installed, so **each server has its own Protocol
+setting** rather than there being one switch for the whole app.
+
+| | |
+|---|---|
+| **Leave it on HTTP** | What P5 uses unless TLS was deliberately enabled, and what every server added before 2.7 is set to. If you reach your servers over a VPN such as Tailscale or WireGuard, that connection is already encrypted before P5 sees it. |
+| **Switching to HTTPS** | Moves the port to 8443. A port you typed yourself is left alone. The server has to actually offer TLS there — not all do. |
+| **Check Certificate** | P5 ships a self-signed certificate macOS will not accept on its own, so HTTPS needs one decision from you. This shows the fingerprint and subject of the certificate the server really presents, and whether macOS trusts it. |
+| **Trusting it once** | Records that exact certificate for that server. If the server later presents a different one the connection is refused rather than quietly accepted. |
+| **A real certificate** | Needs nothing. Ordinary verification succeeds, nothing is pinned, and renewals keep working without asking again. |
+
+The setting applies everywhere the app talks to P5 — browsing, scanning, restoring and the
+orphaned-server check — not only to the screen it was set on.
+
+Sharing a server list carries the protocol but never a trusted certificate: that is a decision made
+on one machine about one server, and inheriting someone else's silently would defeat the point of
+making it.
+
+## When a server's certificate changes
+
+A server pinned to one certificate that presents a different one is refused. The app shows a sheet
+once per server per session with the trusted and presented fingerprints, and what the server last
+reported (its P5 release and build, and when). **Review Certificate…** opens the certificate sheet;
+trust the new certificate only if you know why it changed. A P5 upgrade, a reinstall or a renewal
+can replace it, and so can something between this Mac and the server.
+
+The first time a server is selected in a session, the app reads its P5 release and build and, over
+HTTPS, its certificate, and keeps them with the server entry. A change is written to the
+configuration log. This is stored locally and sent to nobody.
+
+Double-click a server in **Manage Servers** to edit it.
 
 ## Scheduled scans
 
@@ -585,8 +595,17 @@ server holds. It is worth including in a backup, and worth exporting (Tools ▸ 
 before a maintenance action that discards rows. The file does not shrink when rows are deleted
 until you use **Compact** in Settings.
 
-## Getting help
+## The two logs
 
-**Help ▸ What's New** lists the highlights of each version. Its **Release Notes** button opens the
-full notes for every release in your browser, and **User Guide** opens the in-app guide
-(**Help ▸ P5 Archive Search User Guide**, ⌘?). The website is code.matx.ca.
+- **Activity Log** (Tools) — what the app has done this session: scans, browses, barcode lookups,
+  maintenance. It goes when the app quits, and also appears in the pane at the bottom of the main
+  window. Both views remain selectable and responsive when the session has accumulated many lines.
+  Scans and restores are also written to a dated file in
+  `~/Library/Application Support/P5ArchiveSearch/Logs/`, which **Tools ▸ Reveal Logs** shows. In it,
+  `[RESTORE]` lines give the path asked for and the entry P5 returned, and `[NAME]` lines list files
+  whose name P5 reports differently from their path. To check a restore, compare its `[RESTORE]` line
+  with the full path in **Tools ▸ Restore History**.
+- **Configuration Log** (Tools) — what has been changed, and when: servers added, renamed, edited or
+  removed, field by field, plus items identified, merged or repaired, and every database export
+  and import. It persists. **Passwords are never recorded**; a password change appears as an event
+  with no value, old or new.
