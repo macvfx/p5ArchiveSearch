@@ -1,6 +1,6 @@
 # P5 Archive Search — user guide
 
-Version 2.29 (build 75). This mirrors the in-app guide under **Help ▸ P5 Archive Search User Guide** (⌘?).
+Version 2.31 (build 85). This mirrors the in-app guide under **Help ▸ P5 Archive Search User Guide** (⌘?).
 Change both together: the in-app guide is what most people read, and a guide that disagrees with
 the app is worse than none.
 
@@ -57,6 +57,9 @@ full notes for every release in your browser, and **User Guide** opens the in-ap
 
 ## Browsing
 
+- **Browse and Search DB.** The orange switch at the top left changes what the window shows: *Browse* lists
+  the index on the P5 server, and *Search DB* searches what has been scanned. The blue **Browse** button
+  beside the path lists that folder.
 - **Starting roots.** `Volumes` covers external volumes and production storage on macOS clients;
   `mnt` covers P5 and other Linux clients. A site using something else can type it in.
 - **The path field shows the path with its leading slash**, `/Volumes/MyServer`, and `/` alone is
@@ -185,8 +188,10 @@ metadata visible. Missing passwords, unavailable servers and entries removed sin
 are reported without changing the cached search results. Folders and multiple selections are not
 inspected. Demo servers do not supply preview images.
 
-The panel reads only. To add or repair previews and metadata, use **Check Previews & Metadata** on the
-folder: see [Previews & Metadata](#previews--metadata-and-weekly-reports).
+The panel itself only shows what P5 has. To make a new preview or fill empty metadata, right-click the file
+in Browse and choose **Preview & Metadata**. For everything in a folder, use **Check Previews & Metadata**.
+See [Previews & Metadata](#previews--metadata-and-weekly-reports). The panel and the icons read the file
+again when the repair window closes.
 
 ## Movie previews
 
@@ -275,6 +280,9 @@ path and archive entry.
   status and progress, lets you remove one that is still waiting, and asks P5 to cancel one that
   has been submitted. Items still waiting when you quit are not remembered; restores already with
   P5 are picked up again next launch.
+- **Caution: a missing folder is not created again.** P5 does not create the destination folder. If the
+  original folder was deleted, renamed or moved, *Use the original folder* still fills in its path, but the
+  restore fails and nothing is restored. Create the folder on that client first, or restore to another folder.
 - **Nothing is restored in place by default.** There is no default destination. *Use the original
   folder* fills in the folder the items were archived from, and warns that anything there with the
   same name is replaced. It appears when everything selected came from the same folder.
@@ -304,6 +312,8 @@ path and archive entry.
   failure.
 - **Tools ▸ Restore History** lists every restore asked for, including the ones that did not finish,
   with its full path and archive entry. **Export CSV** saves every restore on record.
+- **Nothing was restored** means P5 finished the job but no file came back. Check the job and the log in P5 for the
+  reason. The destination folder may be missing. P5 can also list a disk volume as online while its storage is not connected, so check that too.
 
 ### Settings (⌘,)
 
@@ -319,8 +329,7 @@ reveals the file. **Compact** gives back the space left behind by deleted items;
 has had a lot deleted from it can be many times larger than what it still holds. The window may
 pause while it runs, and it is unavailable during Analyze.
 
-Not yet: restoring several separately chosen files in one go, resuming the watch after the app is
-closed, and checking the restored files against the catalogue.
+Not yet: checking the restored files against the catalogue.
 
 ## Previews & Metadata and weekly reports
 
@@ -348,7 +357,8 @@ future restore. Fully enriched offline entries remain in saved results but do no
 enrichment exception solely because their tapes are offline.
 
 Open **Tools ▸ Previews & Metadata** for saved results, initially filtered to exceptions. Turn the filter
-off to see present/not-applicable results too. The table shows up to 500 latest observations; reports
+off to see present/not-applicable results too. Click a column heading, such as **File name**, to sort; sorting covers
+every file listed, then the table shows the first 500. Unsorted, it shows the latest 500 observations. Reports
 include all saved observations and run summaries. The ledger is
 `~/Library/Application Support/P5ArchiveSearch/ArchiveCoverage.sqlite` (plus SQLite WAL/SHM while
 open). It is separate from inventory reset, compaction and `.p5searchdb` transfer; those operations
@@ -378,6 +388,14 @@ Analyse and weekly reports do not restore or update P5. The explicit repair work
 
 Choose **Check Previews & Metadata…** beside Analyze to check the current directory and its descendants, or right-click a folder in Browse or database Search and choose **Check Previews & Metadata Here…**. These commands temporarily bypass named-folder matching and enable preview, metadata and volume checks. Extension eligibility, exclusions and the scan depth limit still apply. Search uses the cached record's original configured server UUID and index; it does not silently substitute the sidebar server. These commands do not change saved Analyse rules.
 
+To work on files straight from the Browse list, select one or more, right-click and choose **Preview & Metadata**:
+
+- **Make New Preview…** makes a missing preview or replaces the one in P5. Metadata is not changed.
+- **Fill Empty Metadata…** fills only empty fields. Previews and existing values are not changed.
+- **Make New Preview and Fill Empty Metadata…** does both.
+
+The app reads the files from P5 first, then opens the repair window. Nothing is restored or changed until you choose **Fix** there. Files with nothing to do are listed with the reason. A choice is grey when it does not fit the selection, such as a preview for a sound file. For a folder, use **Check Previews & Metadata Here…**. In Search DB, find the file with **Browse parent folder** first; the menu is only in Browse. Existing metadata values cannot be overwritten.
+
 For recurring Analyse checks across all directories, enable **Check all folders within the selected directory** in Settings, or leave the folder-name list blank. Use named rules such as Outputs for a narrower recurring scope. Existing 2.22 observations and rules remain readable.
 
 ### Restore and fix previews and metadata
@@ -388,12 +406,12 @@ Open Settings with the top-right gear, the app menu or ⌘,. Settings uses a lig
 2. The folder check downloads and validates attached previews. Missing attachments, confirmed broken previews and access failures are separate results. Authentication/network failures stay **unknown**. For recurring Analyse, enable **Validate attached previews (download and decode)** when needed; presence-only checks remain the lighter default.
 3. Choose **Fix All N Files…** for every file with a missing or broken preview, missing metadata, or both. **Fix Only** limits the run to files needing a preview or files needing metadata; a file that needs both is fixed completely in either. You can also select specific rows and choose **Fix Selected**. Reading metadata can need a full restore when no matching original is accessible, so check the media line in the repair window first. The repair session keeps its original file list, so completing a test does not remove its controls. Work with one connection/index at a time.
 4. **Use accessible originals first** is enabled by default. A readable regular original must match the archived size/date. If archive and mounted paths differ, configure the archive-to-worker prefix mapping under **Locations, tools and metadata mappings**. Map the P5-server view separately if needed. A hidden `.p5-search-enrichment` folder beside the original holds an owned per-file staging directory; the original is never changed. Accessible matching originals can be enriched while their tapes are offline.
-5. Configure shared scratch as a fallback for unavailable originals under **Settings ▸ Repair Scratch**. Set the same shared folder as seen by the worker/Mac, restore client and P5 server, plus the restore client ID and ffmpeg/ffprobe paths. The picker uses a hidden `.p5-search-scratch` folder. Paths and permissions must allow P5 to write restored files and consume staged previews. Optional **Test Scratch Access** checks an owned marker; it is no longer a required checkbox step. A local temporary folder works only when all participating services share that filesystem.
+5. A scratch folder is optional. With none set, a file whose original cannot be read is restored into a hidden `.p5-search-enrichment` folder where the original was, never over a file there, and that folder is removed afterwards. This needs the original folder to exist, because P5 does not create it. The repair window says before the run starts when it is gone. To set or clear the scratch folder, open **Settings ▸ Repair Scratch** and choose **Save Scratch Setup**; **Clear Scratch Folder** empties all three paths. An open repair window takes the change over and shows the folder it will use above its buttons. The same fields are in the repair window, in the closed section **Locations, tools and metadata mappings**. If a scratch folder is set but missing, the repair window warns and those files are not restored; no other folder is used. The setup is kept when you trust a new certificate for the same server. Set the same shared folder as seen by the worker/Mac, restore client and P5 server, plus the restore client ID and ffmpeg/ffprobe paths. The picker uses a hidden `.p5-search-scratch` folder. Paths and permissions must allow P5 to write restored files and consume staged previews. Optional **Test Scratch Access** checks an owned marker; it is no longer a required checkbox step. A local temporary folder works only when all participating services share that filesystem.
 6. Choose **320, 640 or 1280 px** for **JPEG long edge** in Settings ▸ Previews & Metadata or the repair window. The default is **640**. Aspect ratio is preserved and small sources are not enlarged. For example, a 1920×1080 source becomes 640×360; a 1080×1920 source becomes 360×640. The selected size is saved with each repair plan.
 7. Review the automatically suggested mappings to existing P5 text fields, or adjust them in the disclosure. ffprobe supplies supported technical facts; populated metadata and protected CopyTrust fields are preserved. No schema is created, and ExifTool is not run. Coordinate other writers targeting the same entries before starting.
-8. The blue primary action is **Fix All N Files** before a run; **Fix One File** is available for a trial. After that run, use **Retry/Continue** for unfinished work, or the blue **Done** button to close. Each file advances through fresh identity checks, original access or online restore, preview generation, metadata extraction, one combined update, readback and owned staging cleanup. There is no 20-file batch cap. Per-file held/skipped reasons remain visible. Healthy existing previews are preserved; a broken attachment is replaced only after its path and broken state are freshly reconfirmed.
+8. The blue primary action is **Fix All N Files** before a run; **Fix One File** is available for a trial when there is more than one file; with one file the button is **Fix File**. After that run, use **Retry/Continue** for unfinished work, or the blue **Done** button to close. Each file advances through fresh identity checks, original access or online restore, preview generation, metadata extraction, one combined update, readback and owned staging cleanup. There is no 20-file batch cap. Per-file held/skipped reasons remain visible. **Fix All** keeps working previews; only **Make New Preview** and **Replace Previews** replace one, and the old picture is not kept. A broken attachment is replaced only after its path and broken state are freshly reconfirmed.
 9. Restores require every referenced volume to be freshly confirmed online, enabled and healthy. Offline tapes remain exceptions with barcodes for manual loading; unknown or blocked media also hold the restore. A successful job must produce a matching size/date source at the worker path. This identity check allows up to 4096 bytes of archive-size overhead and rejects multiple instances; it is not checksum recovery proof.
-10. **Stop After Current Request** stops further progression without canceling a P5 job or replaying an uncertain write. Restarting or running the remaining files resumes saved states. An uncertain restore requires its verified P5 job ID from the unique repair description; an uncertain update offers **Verify Update — Read Only**. Unconfirmed work retains staging. Successful P5 readback plus consumption of the staged JPEG is required before cleanup. Cleanup failures offer a retry and never delete originals.
+10. **Stop After Current Request** stops further progression without canceling a P5 job or replaying an uncertain write. Restarting or running the remaining files resumes saved states. If two restores in a row from one volume return nothing, its remaining files are held and nothing more is submitted for them. Check that the volume's storage is connected to the P5 server and that the restore folder is writable, then choose **Retry/Continue**. Files that already failed are tried again in a new repair window. An uncertain restore requires its verified P5 job ID from the unique repair description; an uncertain update offers **Verify Update — Read Only**. Unconfirmed work retains staging. Successful P5 readback plus consumption of the staged JPEG is required before cleanup. Cleanup failures offer a retry and never delete originals.
 
 Saved observations reflect confirmed repairs; generate a new weekly report to see the latest exceptions. Existing reports remain historical snapshots. Fields that cannot be extracted or mapped remain exceptions even when a preview repair succeeds. Private JSON receipts and generated JPEGs remain in `~/Library/Application Support/P5ArchiveSearch/PreviewRepairs`; review client paths before sharing them.
 
@@ -435,7 +453,7 @@ Terminal failed restores are not retried repeatedly within the same captured ses
 
 ### Fresh Fix All sessions and batch reports (build 61)
 
-Fix All and Fix Selected now open a single identified session carrying its file list. They use the same per-file worker. A new session freshly attempts each selected unresolved file; historical no-preview/generation/restore failures do not suppress that attempt because of their timestamps. Remaining skips files processed in this session only, so Fix One followed by Remaining does not repeat the trial file.
+Fix All and Fix Selected now open a single identified session carrying its file list. They use the same per-file worker. A new session freshly attempts each selected unresolved file; historical no-preview/generation/restore failures do not suppress that attempt because of their timestamps. **Retry/Continue** skips files processed in this session only, so it does not repeat a file already done with **Fix One File**.
 
 Old unsubmitted plans are superseded with a new receipt, retaining their history and any old owned staging. Running restores resume their saved job IDs. Uncertain restore/update intents are retained for monitoring/readback or reconciliation and are never blindly resubmitted. Before repeating a completed preview repair, fresh P5 checks can identify it as Already healthy without another write.
 
@@ -447,9 +465,9 @@ The operator trial found the build-61 UI usable after the fresh-session correcti
 
 Use this operating sequence:
 
-1. **Check the directory** or accept **Analyse & Check** when no recent inventory is available. Use **Analyse Again** to discover newly archived files or changed instances. Confirm the server, index and scope.
+1. For a few files, right-click them in Browse and choose **Preview & Metadata**. For a folder, **check the directory** or accept **Analyse & Check** when no recent inventory is available. Use **Analyse Again** to discover newly archived files or changed instances. Confirm the server, index and scope.
 2. Inspect missing/broken previews, missing metadata and media availability. **Fix Selected** is primary for eligible selected rows; otherwise choose **Fix All**. Opening Repair History is a separate read-only review action.
-3. Keep accessible originals first when appropriate. Configure original/server mappings and shared scratch fallback for the actual topology; source size/date must match the archived instance. Verify that the worker, restore client and P5 server can use their configured views.
+3. Keep accessible originals first when appropriate. Configure original/server mappings if the paths differ, and a shared scratch folder if you want one; source size/date must match the archived instance. Verify that the worker, restore client and P5 server can use their configured views.
 4. Start with **Fix One File** if a trial is useful, then **Retry/Continue** for the rest of that session. A new repair session makes fresh attempts at historical failures. Running jobs and uncertain writes retain their durable state instead of being blindly resubmitted.
 5. Review **Done — verified in P5**, **Already healthy**, partial metadata results, no-preview outcomes and restore failures separately. Inspect the tool sequence, inline explanation and per-file log/receipt. **Open This Batch Report** records fresh, resumed, blocked and session-skipped work.
 6. **Done** becomes primary after a run finishes. It dismisses the window; it does not mean every selected file succeeded. Generate a new weekly report for the latest saved exceptions; earlier reports remain historical snapshots.

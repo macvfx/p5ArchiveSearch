@@ -13,14 +13,14 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 
 [Release notes by version](release-notes/README.md) are grouped in their own folder.
 
-## P5 Archive Search 2.29 (build 75)
+## P5 Archive Search 2.31 (build 85)
 
-[Download 2.29](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.29%2B75) · [Release notes](release-notes/RELEASE-NOTES-2.29.md) · [User guide](USER_GUIDE.md)
+[Download 2.31](https://github.com/macvfx/p5ArchiveSearch/releases/tag/2.31%2B85) · [Release notes](release-notes/RELEASE-NOTES-2.31.md) · [User guide](USER_GUIDE.md)
 
-- **Correct names from P5 8.0.7.** Files and folders with `+` or `:` in their names are read, scanned and restored correctly. If you scanned an 8.0.7 server with an earlier version, delete those results and scan again.
-- **User Guide with a sidebar** of topics, under Help (⌘?).
-- **Use the original folder** works for several items from the same folder.
-- **Restore records.** Restore History shows the full path and archive entry and exports CSV, and restores are written to the daily log. **Tools ▸ Reveal Logs** shows the file.
+- **Fix files from the list.** Right-click files in Browse and choose **Preview & Metadata** to make a new preview, fill empty metadata, or do both.
+- **Repairs without a scratch folder.** Files are restored into a hidden folder where the original was, which is removed afterwards. The app warns before you start when a folder is missing.
+- **Nothing was restored.** A restore that brings back no files says so, with P5's reason when there is one. Repairs stop restoring from a volume that returns nothing.
+- **Caution:** P5 does not create a missing destination folder. Create it first, or restore to another folder.
 
 The universal app and DMG are Developer ID signed and notarized.
 
@@ -58,9 +58,10 @@ database maintenance commands.
 ### Check and repair previews and metadata
 
 - **Check previews and metadata** in any folder, or in folders named Outputs, Exports or Masters during Analyse. Missing, broken, black and unverified previews are separate results.
+- **Fix files from the list.** Right-click one or more files in Browse and choose **Preview & Metadata** to make a new preview, fill empty metadata, or do both.
 - **Find partly filled metadata.** A button for each empty field lists the files, and **Fill Empty Fields** fills them. Filled fields are never changed.
 - **Fix All** repairs every file with a missing or broken preview, no metadata, or both. **Replace Previews** makes new ones for files you select, such as black previews.
-- **Originals first.** A matching original on storage is read there. Otherwise P5 restores the file from online media to shared scratch storage. Offline tapes need loading by hand.
+- **Originals first.** A matching original on storage is read there. Otherwise P5 restores the file from online media, into a scratch folder if you set one, or a hidden folder where the original was. Offline tapes need loading by hand.
 - **Not media.** Finder aliases, symbolic links and items too small to be video are recognised and left out of Fix All. They are not followed to the media they point to.
 - **Clear results.** The file being repaired is highlighted, each file says what happened, and logs, batch reports and weekly CSV/HTML reports are saved.
 
@@ -88,6 +89,7 @@ the job to completion.
   so a restore waiting on a tape is known about in advance rather than discovered later
 - The volume's **location** field is shown as the operator wrote it, which on sites without a
   barcode reader is the only clue to which tape is needed
+- P5 does not create a missing destination folder. Create it first, or restore to another folder
 - Long jobs keep being watched, and a restore interrupted by quitting the app is picked up again
 - Every restore the app has asked for is kept, including ones that did not finish, with its full path and archive entry, and can be exported as CSV
 - Select several files or folders and restore them together to one destination, chosen by typing,
@@ -343,6 +345,14 @@ changed on the server, do not trust the new one.
 | Export This List | ⌘E |
 
 ## Version History
+
+### 2.31 (Build 85) — fix files from the list (beta)
+
+- Right-click files in Browse to make new previews, fill empty metadata, or both.
+- Repairs work without a scratch folder, and warn before the start when a folder is missing.
+- Restores that bring back no files say so, and repairs stop restoring from a volume that returns nothing.
+- The Previews & Metadata list has a File name column, and every column sorts.
+- [Full release notes](release-notes/RELEASE-NOTES-2.31.md). Includes the changes from 2.30, which was not published.
 
 ### 2.29 (Build 75) — P5 8.0.7 names, restore records and guide sidebar (beta)
 
