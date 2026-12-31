@@ -22,7 +22,7 @@ P5 Archive Search provides a modern SwiftUI interface for exploring the contents
 - **Nothing was restored.** A restore that brings back no files says so, with P5's reason when there is one. Repairs stop restoring from a volume that returns nothing.
 - **Caution:** P5 does not create a missing destination folder. Create it first, or restore to another folder.
 
-The universal app and DMG are Developer ID signed and notarized.
+The universal app is Developer ID signed, and the app and DMG are notarized.
 
 ## Features
 

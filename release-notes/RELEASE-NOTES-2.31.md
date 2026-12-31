@@ -31,4 +31,4 @@ The last published version was 2.29. These notes cover everything since then, in
 
 ## Requirements
 
-macOS 14.6 or later, on Apple silicon or Intel. The app and DMG are Developer ID signed and notarized. Repairing video previews and metadata needs ffmpeg and ffprobe.
+macOS 14.6 or later, on Apple silicon or Intel. The app is Developer ID signed, and the app and DMG are notarized. Repairing video previews and metadata needs ffmpeg and ffprobe.
